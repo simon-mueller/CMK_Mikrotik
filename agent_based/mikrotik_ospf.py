@@ -86,10 +86,13 @@ def check_mikrotik_ospf(
                 state_details.append(f"{address}: {state} (!!)")
                 if State.CRIT > worst_state:
                     worst_state = State.CRIT
-            else:
+            elif state == 'Init':
                 state_details.append(f"{address}: {state} (!)")
                 if State.WARN > worst_state:
                     worst_state = State.WARN
+            else:
+                state_details.append(f"{address}: {state} (?)")
+                worst_state = State.UNKNOWN
         
         yield Result(
             state=worst_state,
